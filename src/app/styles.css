@@ -196,8 +196,8 @@ dialog::backdrop { background: #141b3b80; }
   .brand-icon svg { width: 18px; }
   .sidebar-content { margin: 0 8px 7px; }
   .workspace-card, .nav-label, .sidebar-user { display: none; }
-  .navigation { grid-template-columns: repeat(3, 1fr); gap: 4px; }
-  .nav-link { justify-content: center; padding: 4px; font-size: 12px; min-height: 36px; gap: 5px; }
+  .navigation { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
+  .nav-link { justify-content: center; text-align: center; padding: 4px; font-size: 12px; min-height: 36px; gap: 5px; }
   .nav-link svg { width: 14px; }
   .topbar { height: 45px; }
   .breadcrumb { font-size: 11px; gap: 4px; }

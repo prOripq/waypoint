@@ -11,5 +11,6 @@ function readHash() {
 
 export function useRoute() {
   const [path, query] = useSyncExternalStore(subscribe, readHash).split('?');
-  return { path, status: new URLSearchParams(query).get('status') };
+  const params = new URLSearchParams(query);
+  return { path, status: params.get('status'), view: params.get('view') };
 }

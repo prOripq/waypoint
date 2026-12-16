@@ -1,0 +1,156 @@
+{
+  "source": "https://github.com/Anargul-Aimuratovna/news-veracity-corpus/tree/bd9bdd36d1171f0031cc448c808ebee6ecacd6d0",
+  "sha256": {
+    "corpus_labelstudio_export.json": "aa632a5e2f17389d0eba55823d8bc9b625e7572ac74101f99a67dcb5d24bad3f",
+    "external_validation_set.json": "38ef928eaab90188013f9cc2ec9432f5d28b680491885a40837aa666f000b2b0"
+  },
+  "primary": {
+    "rows": 2106,
+    "unique": 2039,
+    "classes": {
+      "REAL": 986,
+      "FAKE": 1053
+    },
+    "idLanguageCodes": {
+      "RU": 2106
+    }
+  },
+  "constantClass": "FAKE",
+  "matrixOrder": [
+    "REAL",
+    "FAKE"
+  ],
+  "external": {
+    "all": {
+      "count": 280,
+      "classes": {
+        "FAKE": 146,
+        "REAL": 134
+      },
+      "model": {
+        "accuracy": 0.478571,
+        "macroF1": 0.323671,
+        "confusion": [
+          [
+            134,
+            0
+          ],
+          [
+            146,
+            0
+          ]
+        ]
+      },
+      "constant": {
+        "accuracy": 0.521429,
+        "macroF1": 0.342723,
+        "confusion": [
+          [
+            0,
+            134
+          ],
+          [
+            0,
+            146
+          ]
+        ]
+      }
+    },
+    "RU": {
+      "count": 157,
+      "classes": {
+        "FAKE": 81,
+        "REAL": 76
+      },
+      "model": {
+        "accuracy": 0.484076,
+        "macroF1": 0.32618,
+        "confusion": [
+          [
+            76,
+            0
+          ],
+          [
+            81,
+            0
+          ]
+        ]
+      },
+      "constant": {
+        "accuracy": 0.515924,
+        "macroF1": 0.340336,
+        "confusion": [
+          [
+            0,
+            76
+          ],
+          [
+            0,
+            81
+          ]
+        ]
+      }
+    },
+    "KZ": {
+      "count": 123,
+      "classes": {
+        "FAKE": 65,
+        "REAL": 58
+      },
+      "model": {
+        "accuracy": 0.471545,
+        "macroF1": 0.320442,
+        "confusion": [
+          [
+            58,
+            0
+          ],
+          [
+            65,
+            0
+          ]
+        ]
+      },
+      "constant": {
+        "accuracy": 0.528455,
+        "macroF1": 0.345745,
+        "confusion": [
+          [
+            0,
+            58
+          ],
+          [
+            0,
+            65
+          ]
+        ]
+      }
+    }
+  },
+  "diagnostic": {
+    "strongestFakeFeature": "пересказах",
+    "trainingDocuments": {
+      "REAL": 0,
+      "FAKE": 1051
+    },
+    "externalDocuments": 0,
+    "emptyExternalVectors": 0
+  },
+  "externalSources": {
+    "Factcheck.kz": {
+      "FAKE": 88
+    },
+    "Stopfake.kz": {
+      "FAKE": 58
+    },
+    "informburo.kz": {
+      "REAL": 38
+    },
+    "kazinform.kz": {
+      "REAL": 56
+    },
+    "tengrinews.kz": {
+      "REAL": 40
+    }
+  }
+}

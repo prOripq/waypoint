@@ -3,11 +3,12 @@ import { STATUSES, summarizeTasks } from '../../core/tasks.js';
 import { useTaskActions, useTaskState } from '../../core/TaskProvider.jsx';
 import { Avatar } from '../../shared/Avatar.jsx';
 import { Priority, TaskRequestState, TaskStatus } from '../../shared/TaskStatus.jsx';
+import PilotResults from './PilotResults.jsx';
 
 const metrics = [
-  { id: 'total', label: 'Total tasks', note: 'All sprint tasks', icon: Files, color: 'purple' },
+  { id: 'total', label: 'Total tasks', note: 'All research tasks', icon: Files, color: 'purple' },
   { id: 'doing', label: 'In progress', note: 'Currently underway', icon: Timer, color: 'blue' },
-  { id: 'done', label: 'Completed', note: 'Ready for handoff', icon: CheckCircle2, color: 'green' },
+  { id: 'done', label: 'Completed', note: 'Finished tasks', icon: CheckCircle2, color: 'green' },
   { id: 'todo', label: 'To do', note: 'Waiting to start', icon: CircleDashed, color: 'orange' },
 ];
 
@@ -50,7 +51,7 @@ function RecentTasks({ tasks, onEdit }) {
   return (
     <section className="panel recent-tasks" aria-labelledby="recent-title">
       <div className="panel-heading panel-heading-row">
-        <div><h2 id="recent-title">Recent tasks</h2><p>Latest task activity in this workspace</p></div>
+        <div><h2 id="recent-title">Recent tasks</h2><p>Latest updates on the research board</p></div>
         <a className="text-link" href="#/tasks">View board <ArrowRight size={15} /></a>
       </div>
       {tasks.length ? (
@@ -83,9 +84,22 @@ function OverviewView({ tasks, onEdit }) {
   </>;
 }
 
-export default function OverviewPage({ onEdit }) {
+function TaskOverview({ onEdit }) {
   const { tasks, phase, loadError } = useTaskState();
   const { retry } = useTaskActions();
   if (phase !== 'ready') return <TaskRequestState phase={phase} message={loadError} onRetry={retry} />;
   return <OverviewView tasks={tasks} onEdit={onEdit} />;
+}
+
+export default function OverviewPage({ view, onEdit }) {
+  const pilot = view === 'pilot';
+  return (
+    <>
+      <nav aria-label="Overview sections" className="overview-tabs">
+        <a href="#/" aria-current={!pilot ? 'page' : undefined}>Research tasks</a>
+        <a href="#/?view=pilot" aria-current={pilot ? 'page' : undefined}>Pilot results</a>
+      </nav>
+      {pilot ? <PilotResults /> : <TaskOverview onEdit={onEdit} />}
+    </>
+  );
 }

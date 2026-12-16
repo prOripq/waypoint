@@ -1,0 +1,31 @@
+.corpus { min-width: 0; }
+.corpus-toolbar, .corpus-filter, .corpus-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.corpus-toolbar { justify-content: space-between; margin-bottom: 13px; }
+.corpus-filter label { font-size: 13px; font-weight: 650; }
+.corpus-filter select { padding: 8px; border: 1px solid var(--line); background: #fff; border-radius: 7px; color: var(--ink); }
+.corpus-layout { display: grid; grid-template-columns: minmax(205px, .8fr) minmax(0, 1.8fr); gap: 15px; align-items: start; }
+.corpus-list { overflow: hidden; }
+.corpus-list .panel-heading { padding-bottom: 16px; }
+.corpus-record { display: grid; gap: 5px; width: 100%; text-align: left; padding: 13px 15px; border: none; border-top: 1px solid var(--line); background: #fff; color: var(--ink); overflow-wrap: anywhere; }
+.corpus-record strong { font-size: 13px; line-height: 1.45; }
+.corpus-record span, .corpus-detail small, .corpus-add > p { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.corpus-record:hover { background: #f6f6ff; }
+.corpus-record[aria-current="true"] { background: #f0f1ff; box-shadow: inset 3px 0 var(--accent); }
+.corpus-record:focus-visible { outline-offset: -3px; }
+.corpus-detail, .corpus-add { padding: clamp(15px, 2vw, 24px); }
+.corpus-source-type { color: var(--accent-dark); font-size: 12px; font-weight: 650; }
+.corpus-detail h2, .corpus-add h2 { font-size: 20px; line-height: 1.35; margin: 6px 0 14px; overflow-wrap: anywhere; }
+.corpus-detail h3 { margin: 0 0 5px; font-size: 14px; }
+.corpus-evidence p, .corpus-reference p { margin-bottom: 6px; color: var(--ink); line-height: 1.55; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.corpus-reference { background: #f5f6fa; padding: 14px; border-radius: 8px; margin-top: 13px; }
+.corpus-review, .corpus-add, .corpus-add fieldset { display: grid; gap: 12px; }
+.corpus-review { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 18px; }
+.corpus-add { max-width: 760px; }
+.corpus-add h2, .corpus-add p { margin: 0; }
+.corpus-add fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.corpus textarea { font: inherit; font-weight: 450; font-size: 13px; line-height: 1.45; padding: 9px; color: var(--ink); border-radius: 7px; border: 1px solid #d7dcec; width: 100%; min-width: 0; resize: vertical; }
+.corpus textarea:disabled { background: #f5f6fa; }
+.corpus-notice { color: #146c58; font-size: 13px; }
+.corpus-notice:not(:empty) { margin: 5px 0 12px; }
+@media (max-width: 900px) { .corpus-layout { grid-template-columns: 1fr; } }
+@media (max-width: 495px) { .corpus-add .field-grid { grid-template-columns: 1fr; } }

@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, CalendarDays, CheckCircle2, ChevronRight, Compass, FolderKanban, LayoutDashboard, Plus, Settings2 } from 'lucide-react';
+import { ArrowUpRight, BookOpenText, Languages, CheckCircle2, ChevronRight, Compass, FolderKanban, LayoutDashboard, Plus, Settings2 } from 'lucide-react';
 import { PreferencesProvider, usePreferences } from '../core/PreferencesProvider.jsx';
 import { TaskProvider, useTaskState } from '../core/TaskProvider.jsx';
 import OverviewPage from '../features/overview/OverviewPage.jsx';
 import TaskBoardPage from '../features/tasks/TaskBoardPage.jsx';
 import TaskEditor from '../features/tasks/TaskEditor.jsx';
+import CorpusPage from '../features/corpus/CorpusPage.jsx';
 import SettingsPage from '../features/settings/SettingsPage.jsx';
 import { Avatar } from '../shared/Avatar.jsx';
 import { useRoute } from './route.js';
 
 const pages = [
-  { id: '/', title: 'Overview', description: 'Track your sprint progress and recent task activity.', icon: LayoutDashboard, component: OverviewPage },
-  { id: '/tasks', title: 'Task board', description: 'Organize sprint work by status, priority, and assignee.', icon: FolderKanban, component: TaskBoardPage },
+  { id: '/', title: 'Overview', description: 'Track research work and inspect the first news classification experiment.', icon: LayoutDashboard, component: OverviewPage },
+  { id: '/tasks', title: 'Task board', description: 'Organize research tasks by status, priority, and assignee.', icon: FolderKanban, component: TaskBoardPage },
+  { id: '/corpus', title: 'Research corpus', description: 'Review a claim against its reference and record the evidence.', icon: BookOpenText, component: CorpusPage },
   { id: '/settings', title: 'Settings', description: 'Manage your profile and workspace preferences.', icon: Settings2, component: SettingsPage },
 ];
 
@@ -21,8 +23,8 @@ function Sidebar({ current, name }) {
       <a className="brand" href="#/"><span className="brand-icon"><Compass size={22} /></span>Waypoint</a>
       <div className="sidebar-content">
         <div className="workspace-card">
-          <span className="workspace-icon">A</span>
-          <div><strong>Project Atlas</strong><small>Project workspace</small></div>
+          <span className="workspace-icon"><BookOpenText size={16} /></span>
+          <div><strong>News research</strong><small>NLP dissertation</small></div>
         </div>
         <div className="nav-label">WORKSPACE</div>
         <nav className="navigation" aria-label="Workspace">
@@ -73,17 +75,17 @@ function Workspace() {
       <Sidebar current={page.id} name={preferences.displayName} />
       <div className="workspace">
         <header className="topbar">
-          <div className="breadcrumb"><a href="#/">Project Atlas</a><ChevronRight size={14} /><span>{page.title}</span></div>
-          <span className="sprint"><CalendarDays size={15} /> Sprint 04 <span>· Dec 7–18</span></span>
+          <div className="breadcrumb"><a href="#/">News research</a><ChevronRight size={14} /><span>{page.title}</span></div>
+          <span className="sprint"><Languages size={15} /> Russian · Kazakh</span>
         </header>
         <main className="main-content" id="main-content" tabIndex={-1}>
           <div className="page-heading">
-            <div><h1>{page.title === 'Overview' ? 'Project overview' : page.title}</h1><p>{page.description}</p></div>
-            {page.id !== '/settings' && (
+            <div><h1>{page.title === 'Overview' ? 'Research overview' : page.title}</h1><p>{page.description}</p></div>
+            {((page.id === '/' && route.view !== 'pilot') || page.id === '/tasks') && (
               <button className="button primary" onClick={() => setEditor({ task: null })} disabled={phase !== 'ready' || saving}><Plus size={18} /> New task</button>
             )}
           </div>
-          <Page status={route.status} onEdit={(task) => setEditor({ task })} />
+          <Page status={route.status} view={route.view} onEdit={(task) => setEditor({ task })} />
         </main>
       </div>
       {editor && <TaskEditor task={editor.task} onClose={closeEditor} onSaved={handleSaved} />}

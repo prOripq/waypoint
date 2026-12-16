@@ -1,6 +1,6 @@
 # System architecture
 
-![Waypoint architecture showing the app shell, three features, Context providers, mock API and browser storage](architecture.png)
+![Waypoint architecture showing the app shell, four features, Context providers, mock API and browser storage](architecture.png)
 
 ## Module boundaries
 
@@ -13,8 +13,17 @@ flowchart TD
     TaskState[Task Context and reducer]
     Prefs[Preferences Context]
     API[Injected asynchronous task API]
+    Corpus[Research corpus container]
+    CorpusRepo[Asynchronous corpus repository]
+    File[Versioned JSON export]
     Storage[(Browser localStorage)]
-    App --> Overview & Board & Settings
+    Pilot[Offline Python experiment] -->|generates| Results[Aggregate results JSON]
+    Pilot -->|reads| Data[Pinned KazFakeCorpus revision]
+    Overview -->|reads at build time| Results
+    App --> Overview & Board & Settings & Corpus
+    Corpus -->|list, add, review| CorpusRepo
+    CorpusRepo -->|corpus records| Storage
+    Corpus -->|download| File
     Overview -->|reads task data| TaskState
     Board -->|reads and saves tasks| TaskState
     Settings -->|edits preferences| Prefs
@@ -29,7 +38,12 @@ flowchart TD
 - **Overview** reads the task snapshot and calculates metrics from it. **Task board** reads that same snapshot and owns its search filter. **Task editor** owns its draft and reports mutation errors without replacing the form.
 - **Settings** manages a local name and confirmation preference through the preferences provider. Its demo control calls the task provider’s failure simulation; it has no dependency on the overview or board.
 - **Presenters** accept data and callbacks from containers. Context consumers and side effects stay at the container or provider boundary. Shared components render task status, loading and errors consistently.
+- **Research corpus** owns article selection, evidence review, and exporting a snapshot. Its repository manages corpus records in browser storage. The overview and task board measure research tasks.
 - **Core** validates tasks, reduces actions to state and adapts the asynchronous storage interface. The mock API alone reads and writes task records. The two providers share no storage key.
+
+## Offline experiment and live reviews
+
+The Python experiment reads the pinned public dataset and emits only aggregate scores, counts and a feature diagnostic. Vite bundles this JSON with the Overview feature. The **Pilot results** view selects one of three precomputed groups. Switching languages changes the displayed matrix and scores locally. Task requests and browser-held annotations are independent of this offline run.
 
 ## Task update
 

@@ -2,7 +2,7 @@ import { seedTasks } from './seedTasks.js';
 import { validateTask } from './tasks.js';
 
 export function createMockTaskApi({ storage, createId, delay = 650 }) {
-  const key = 'waypoint.tasks.v1';
+  const key = 'waypoint.newsResearch.tasks.v1';
   let shouldFailNextRead = false;
 
   function readTasks() {
