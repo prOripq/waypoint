@@ -71,4 +71,4 @@ scripts/                Automated tests for task and corpus workflows
 docs/                   Architecture, technical report, protocol and defense
 ```
 
-[Architecture](docs/architecture.md) · [Technical report](docs/technical-report.pdf) · [Six-minute demonstration](docs/demo-and-defense.md)
+[Architecture](docs/architecture.md) · [Technical report](docs/technical-report.pdf) · [Six-minute demonstration](docs/demo-and-defense.md) · [Research protocol in Russian (PDF)](docs/research-protocol.pdf)
