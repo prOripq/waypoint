@@ -1,0 +1,10 @@
+{
+  "version": "12.8.2",
+  "chrome": "159.0.8154.113",
+  "score": 1,
+  "first-contentful-paint": 239.859,
+  "largest-contentful-paint": 239.859,
+  "total-blocking-time": 0,
+  "total-byte-weight": 485749,
+  "cumulative-layout-shift": 0
+}

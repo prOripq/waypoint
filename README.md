@@ -1,3 +1,7 @@
+# Assignment 2 · Waypoint performance
+
+Run npm ci, npm run build and npm run preview. Open http://127.0.0.1:4173/#/explorer. For comparison use branch assignment-2-baseline. See [measurements and reproduction](performance/README.md). The documents under docs describe the earlier assignment.
+
 # Waypoint for bilingual news research
 
 Waypoint is a modular React workspace for the dissertation *Development and Research of Methods and Algorithms for Automated Fake News Detection Using Natural Language Processing*. The research board tracks work on the project. The corpus module lets a researcher compare a Russian or Kazakh claim with a reference, record a decision, and export the evidence for later analysis.
@@ -72,6 +76,3 @@ docs/                   Architecture, technical report, protocol and defense
 ```
 
 [Architecture](docs/architecture.md) · [Technical report](docs/technical-report.pdf) · [Six-minute demonstration](docs/demo-and-defense.md) · [Research protocol in Russian (PDF)](docs/research-protocol.pdf)
-## Assignment 2 — baseline
-
-Open /#/explorer. The eagerly imported table filters and sorts all 2,106 records on every selection and renders every matching row. Data derived from the credited Label Studio export below, before deduplication. Each row retains NEWS_ID and doc_label, plus whitespace token count, character count, digit count and literal question marks. No article bodies are distributed.

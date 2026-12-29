@@ -1,0 +1,86 @@
+{
+  "rows": 2106,
+  "height": 44,
+  "timings": [
+    135.5,
+    149.59999999997672,
+    170.79999999993015,
+    160.80000000004657,
+    164.90000000002328,
+    151.69999999995343,
+    150.59999999997672,
+    145.5,
+    146.40000000002328,
+    144.89999999990687,
+    137.69999999995343
+  ],
+  "commits": [
+    {
+      "duration": 14,
+      "fibers": 2109
+    },
+    {
+      "duration": 10.8,
+      "fibers": 2109
+    },
+    {
+      "duration": 15.7,
+      "fibers": 2109
+    },
+    {
+      "duration": 11.9,
+      "fibers": 2109
+    },
+    {
+      "duration": 9.7,
+      "fibers": 2109
+    },
+    {
+      "duration": 9.8,
+      "fibers": 2109
+    },
+    {
+      "duration": 9.7,
+      "fibers": 2109
+    },
+    {
+      "duration": 10.5,
+      "fibers": 2109
+    },
+    {
+      "duration": 11.1,
+      "fibers": 2109
+    },
+    {
+      "duration": 16.1,
+      "fibers": 2109
+    },
+    {
+      "duration": 16.4,
+      "fibers": 2109
+    }
+  ],
+  "keys": [
+    "changeDescriptions",
+    "duration",
+    "effectDuration",
+    "fiberActualDurations",
+    "fiberSelfDurations",
+    "passiveEffectDuration",
+    "priorityLevel",
+    "timestamp",
+    "updaters"
+  ],
+  "before": {
+    "Nodes": 31788,
+    "LayoutDuration": 0,
+    "ScriptDuration": 0,
+    "JSHeapUsedSize": 18667180
+  },
+  "after": {
+    "Nodes": 31788,
+    "LayoutDuration": 0.003139,
+    "ScriptDuration": 1.652285,
+    "JSHeapUsedSize": 24815668
+  }
+}
