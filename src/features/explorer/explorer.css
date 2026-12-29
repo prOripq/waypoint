@@ -1,0 +1,15 @@
+.explorer { overflow:hidden; font-size:14px; font-variant-numeric:tabular-nums }
+.explorer .tools { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:18px }
+.explorer .tools strong { margin-left:auto }
+.explorer :is(input,select) { max-width:100%; border:1px solid #cbd1e0; border-radius:8px; padding:9px; background:white; color:inherit }
+.explorer .scrollbox { height:480px; overflow:auto; border-block:1px solid var(--line) }
+.explorer table { width:100%; min-width:740px; border-spacing:0; table-layout:fixed }
+.explorer :is(td,th) { padding:0 14px; text-align:right; height:44px; border-bottom:1px solid var(--line) }
+.explorer th { position:sticky; top:0; background:#f2f4fc; z-index:1 }
+.explorer :is(td,th):first-child { width:220px; text-align:left }
+.explorer button,.explorer a { border:none; padding:0; background:none; font-weight:600; color:#4145ae }
+.explorer tr:is(:hover,[aria-selected=true]) { background:#eef0ff }
+.explorer :is(.REAL,.FAKE) { padding:3px 9px; border-radius:12px; font-size:12px; font-weight:bold; color:#076654; background:#def6ec }
+.explorer .FAKE { color:#973b28; background:#ffece7 }
+.explorer p { padding:10px 18px; color:#505979 }
+@media(max-width:850px){.navigation{grid-template-columns:repeat(5,minmax(0,1fr))}.nav-link span{white-space:normal}}

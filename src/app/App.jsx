@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, BookOpenText, Languages, CheckCircle2, ChevronRight, Compass, FolderKanban, LayoutDashboard, Plus, Settings2 } from 'lucide-react';
+import Explorer from "../features/explorer/Explorer.jsx";
+import { Table2, ArrowUpRight, BookOpenText, Languages, CheckCircle2, ChevronRight, Compass, FolderKanban, LayoutDashboard, Plus, Settings2 } from 'lucide-react';
 import { PreferencesProvider, usePreferences } from '../core/PreferencesProvider.jsx';
 import { TaskProvider, useTaskState } from '../core/TaskProvider.jsx';
 import OverviewPage from '../features/overview/OverviewPage.jsx';
@@ -14,6 +15,7 @@ const pages = [
   { id: '/', title: 'Overview', description: 'Track research work and inspect the first news classification experiment.', icon: LayoutDashboard, component: OverviewPage },
   { id: '/tasks', title: 'Task board', description: 'Organize research tasks by status, priority, and assignee.', icon: FolderKanban, component: TaskBoardPage },
   { id: '/corpus', title: 'Research corpus', description: 'Review a claim against its reference and record the evidence.', icon: BookOpenText, component: CorpusPage },
+  { id: '/explorer', title: 'Corpus explorer', description: 'Compare document lengths and punctuation across the original export.', icon: Table2, component: Explorer },
   { id: '/settings', title: 'Settings', description: 'Manage your profile and workspace preferences.', icon: Settings2, component: SettingsPage },
 ];
 

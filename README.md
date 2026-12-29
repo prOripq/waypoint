@@ -72,3 +72,6 @@ docs/                   Architecture, technical report, protocol and defense
 ```
 
 [Architecture](docs/architecture.md) · [Technical report](docs/technical-report.pdf) · [Six-minute demonstration](docs/demo-and-defense.md) · [Research protocol in Russian (PDF)](docs/research-protocol.pdf)
+## Assignment 2 — baseline
+
+Open /#/explorer. The eagerly imported table filters and sorts all 2,106 records on every selection and renders every matching row. Data derived from the credited Label Studio export below, before deduplication. Each row retains NEWS_ID and doc_label, plus whitespace token count, character count, digit count and literal question marks. No article bodies are distributed.
