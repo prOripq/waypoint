@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import Explorer from "../features/explorer/Explorer.jsx";
+import { lazy, Suspense, useEffect, useState } from 'react';
+
 import { Table2, ArrowUpRight, BookOpenText, Languages, CheckCircle2, ChevronRight, Compass, FolderKanban, LayoutDashboard, Plus, Settings2 } from 'lucide-react';
 import { PreferencesProvider, usePreferences } from '../core/PreferencesProvider.jsx';
 import { TaskProvider, useTaskState } from '../core/TaskProvider.jsx';
@@ -10,6 +10,8 @@ import CorpusPage from '../features/corpus/CorpusPage.jsx';
 import SettingsPage from '../features/settings/SettingsPage.jsx';
 import { Avatar } from '../shared/Avatar.jsx';
 import { useRoute } from './route.js';
+
+const Explorer = lazy(() => import('../features/explorer/Explorer.jsx'));
 
 const pages = [
   { id: '/', title: 'Overview', description: 'Track research work and inspect the first news classification experiment.', icon: LayoutDashboard, component: OverviewPage },
@@ -87,7 +89,9 @@ function Workspace() {
               <button className="button primary" onClick={() => setEditor({ task: null })} disabled={phase !== 'ready' || saving}><Plus size={18} /> New task</button>
             )}
           </div>
-          <Page status={route.status} view={route.view} onEdit={(task) => setEditor({ task })} />
+          <Suspense fallback={<p role="status">Loading workspace…</p>}>
+            <Page status={route.status} view={route.view} onEdit={(task) => setEditor({ task })} />
+          </Suspense>
         </main>
       </div>
       {editor && <TaskEditor task={editor.task} onClose={closeEditor} onSaved={handleSaved} />}
